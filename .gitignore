@@ -1,0 +1,3 @@
+# files the executor creates in its workspace
+ZenAI/config.json
+*.tmp
