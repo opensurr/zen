@@ -10,6 +10,15 @@ local DEFAULT = {
 	server = { ip = "127.0.0.1", port = 11434, https = false },
 	model = "llama3.2",
 	persona = "helpful",
+	theme = "dark",
+	image = {
+		url = "http://127.0.0.1:7860",
+		steps = 10,
+		width = 1024,
+		height = 768,
+		cfgScale = 2.0,
+		negative = "blurry, low quality, watermark, text",
+	},
 	personas = {
 		helpful = { name = "Helpful", prompt = "You are ZenAI, a clear and friendly assistant. Answer briefly and accurately, in English." },
 		coder = { name = "Coder", prompt = "You are ZenAI, an expert programmer. Give short, correct code with a brief explanation." },
@@ -82,6 +91,28 @@ function M.save(cfg)
 	M.ensureFolder()
 	writefile(PATH, HttpService:JSONEncode(cfg))
 	return true
+end
+
+-- Reads what the user typed in the IP box. Accepts "192.168.1.20", "http://192.168.1.20:11434" or
+-- "https://host". Ollama serves plain HTTP, so a scheme in the box sets the https flag for you.
+function M.parseServer(input)
+	local text = tostring(input or ""):gsub("%s", "")
+	local scheme = nil
+	local rest = text
+	local s1, r1 = rest:match("^(%a+)://(.*)$")
+	if s1 then
+		scheme = s1:lower()
+		rest = r1
+	end
+	rest = rest:gsub("/.*$", "")
+	local host, port = rest:match("^(.-):(%d+)$")
+	if not host then
+		host = rest
+	end
+	if host == "" then
+		return nil, "Enter the server IP, for example 192.168.1.20."
+	end
+	return { host = host, port = tonumber(port), https = (scheme == "https") }
 end
 
 -- http://ip:port/path  (or https)

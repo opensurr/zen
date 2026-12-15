@@ -28,6 +28,12 @@ M.map = {
 	chat = "chat-3-line",
 	left = "arrow-left-s-line",
 	info = "information-line",
+	sun = "sun-line",
+	moon = "moon-line",
+	gallery = "image-2-line",
+	image = "image-line",
+	back = "arrow-left-line",
+	chevron = "arrow-right-s-line",
 }
 
 -- "icons/send-plane-fill.png" for the name "send"

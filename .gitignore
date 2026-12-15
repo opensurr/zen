@@ -1,3 +1,5 @@
 # files the executor creates in its workspace
 ZenAI/config.json
 *.tmp
+ZenAI/chats.json
+ZenAI/images/

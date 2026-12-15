@@ -21,5 +21,14 @@
     }
   },
   "assetsBaseUrl": "https://raw.githubusercontent.com/opensurr/zen/main/",
-  "timeoutSeconds": 120
+  "timeoutSeconds": 120,
+  "theme": "dark",
+  "image": {
+    "url": "http://127.0.0.1:7860",
+    "steps": 10,
+    "width": 1024,
+    "height": 768,
+    "cfgScale": 2.0,
+    "negative": "blurry, low quality, watermark, text"
+  }
 }
